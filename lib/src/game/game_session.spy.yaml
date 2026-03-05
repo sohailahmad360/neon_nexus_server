@@ -1,0 +1,12 @@
+# Game session data submitted to server for score validation and leaderboards.
+class: GameSession
+
+fields:
+  sessionId: String
+  userId: String
+  levelId: int
+  score: int
+  currencyEarned: int
+  startTime: DateTime
+  endTime: DateTime
+  replayHash: String?

@@ -1,0 +1,9 @@
+# User profile returned from server (currency, progress, inventory).
+class: UserProfile
+
+fields:
+  userId: String
+  userName: String
+  totalCurrency: int
+  unlockedLevels: List<int>
+  inventoryItems: List<String>

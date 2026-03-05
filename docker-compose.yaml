@@ -1,0 +1,44 @@
+services:
+  # Development services
+  postgres:
+    image: pgvector/pgvector:pg16
+    ports:
+      - "8090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: neon_nexus
+      POSTGRES_PASSWORD: "t-y7zGQW9i6gsQhms9teXYKdxU5LA9ig"
+    volumes:
+      - neon_nexus_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:6.2.6
+    ports:
+      - "8091:6379"
+    command: redis-server --requirepass "pl6YMSBtl1yASxBcl6E-Ur2aV45AYeTk"
+    environment:
+      - REDIS_REPLICATION_MODE=master
+
+  # Test services
+  postgres_test:
+    image: pgvector/pgvector:pg16
+    ports:
+      - "9090:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: neon_nexus_test
+      POSTGRES_PASSWORD: "sHBEKRvaaI8eN0iDBHawi4lSCbzDctWA"
+    volumes:
+      - neon_nexus_test_data:/var/lib/postgresql/data
+
+  redis_test:
+    image: redis:6.2.6
+    ports:
+      - "9091:6379"
+    command: redis-server --requirepass "NQmX91-i_oJDny1pRHnr4FLC9rf57Dd5"
+    environment:
+      - REDIS_REPLICATION_MODE=master
+
+volumes:
+  neon_nexus_data:
+  neon_nexus_test_data:

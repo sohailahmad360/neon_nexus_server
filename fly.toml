@@ -1,0 +1,35 @@
+# Fly.io app for Neon Nexus Serverpod backend (free tier friendly)
+# Deploy: fly deploy
+# Docs: https://fly.io/docs/reference/configuration/
+
+app = "neon-nexus-server"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  SERVERPOD_RUN_MODE = "production"
+  SERVERPOD_SERVER_ROLE = "monolith"
+  SERVERPOD_LOGGING_MODE = "normal"
+  # Public URL of your app (replace with your Fly app name or custom domain)
+  SERVERPOD_API_SERVER_PUBLIC_HOST = "neon-nexus-server.fly.dev"
+  SERVERPOD_API_SERVER_PUBLIC_PORT = "443"
+  SERVERPOD_API_SERVER_PUBLIC_SCHEME = "https"
+  SERVERPOD_WEB_SERVER_PUBLIC_HOST = "neon-nexus-server.fly.dev"
+  SERVERPOD_WEB_SERVER_PUBLIC_PORT = "443"
+  SERVERPOD_WEB_SERVER_PUBLIC_SCHEME = "https"
+  # Database and Redis are set via secrets (fly secrets set)
+  # SERVERPOD_APPLY_MIGRATIONS = "true"  # set on first deploy to run migrations
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+  processes = ["app"]
+
+[[vm]]
+  memory = "256mb"
+  cpu_kind = "shared"
+  cpus = 1

@@ -1,0 +1,5 @@
+# Don't ship secrets in the image (config is copied; exclude only secret files)
+config/passwords.yaml
+config/firebase_service_account_key.json
+.git
+.gitignore
